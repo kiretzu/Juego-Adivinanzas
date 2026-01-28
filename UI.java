@@ -54,6 +54,12 @@ public class UI {
             long fin = System.currentTimeMillis();
             long tiempoTotal = fin - inicio;
             System.out.println("Tiempo total en milisegundos: " + tiempoTotal);
+int intentosReales = juego.getIntentos();
+int opt = Analitica.intentosOptimos(min, max);
+double ef = Analitica.eficienciaBusqueda(min, max, intentosReales);
+
+System.out.println("Intentos óptimos (teóricos): " + opt);
+System.out.printf("Eficiencia de búsqueda: %.2f%%\n", ef);
 
             char opcion = usuario.leerOpcion("¿Desea jugar de nuevo? (Y/N): ");
             if (opcion == 'N') {
