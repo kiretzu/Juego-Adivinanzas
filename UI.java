@@ -7,17 +7,28 @@ public class UI {
 
         Usuario usuario = new Usuario(scanner);
         Juego juego = new Juego();
+        ConfiguracionDificultad config = new ConfiguracionDificultad();
 
         while (true) {
-            int min = usuario.leerEntero("Ingrese el número mínimo: ");
-            int max = usuario.leerEntero("Ingrese el número máximo: ");
+            System.out.println("Seleccione dificultad:");
+            System.out.println("1) Principiante (BEGINNER)");
+            System.out.println("2) Avanzado (ADVANCED)");
 
-            while (max <= min) {
-                System.out.println("El máximo debe ser mayor que el mínimo.");
-                max = usuario.leerEntero("Ingrese el número máximo: ");
-            }
+            int opcionNivel;
+            do {
+                opcionNivel = usuario.leerEntero("Opción (1-2): ");
+            } while (opcionNivel != 1 && opcionNivel != 2);
+
+            String nivel = (opcionNivel == 2) ? "ADVANCED" : "BEGINNER";
+
+            int min = ConfiguracionDificultad.getMin(nivel);
+            int max = ConfiguracionDificultad.getMax(nivel);
+
+            System.out.println("Rango configurado: " + min + " - " + max);
 
             juego.iniciar(min, max);
+
+            long inicio = System.currentTimeMillis();
 
             while (true) {
                 int intento = usuario.leerEntero("Ingrese un número: ");
@@ -39,6 +50,10 @@ public class UI {
                     break;
                 }
             }
+
+            long fin = System.currentTimeMillis();
+            long tiempoTotal = fin - inicio;
+            System.out.println("Tiempo total en milisegundos: " + tiempoTotal);
 
             char opcion = usuario.leerOpcion("¿Desea jugar de nuevo? (Y/N): ");
             if (opcion == 'N') {
